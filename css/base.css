@@ -1,0 +1,164 @@
+/* ============================================================
+   base.css — CSS variables, reset, typography, utilities
+   ============================================================ */
+
+/* ── Design tokens ── */
+:root {
+  --bg: #080a0f;
+  --bg-alt: #0c0e16;
+  --surface: #10131d;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #e4e8f0;
+  --muted: #6a6e7a;
+  --accent: #ffed00;
+  --accent-d: rgba(184, 240, 53, 0.11);
+  --nav-h: 62px;
+  --max-w: 1120px;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Barlow", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Layout helpers ── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── Section shared styles ── */
+section {
+  padding: 7rem 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.s-label {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.s-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  margin-bottom: 3rem;
+}
+
+/* ── Buttons ── */
+.btn-fill {
+  padding: 0.82rem 2rem;
+  background: var(--accent);
+  color: #080a0f;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  display: inline-block;
+}
+
+.btn-fill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(184, 240, 53, 0.3);
+}
+
+.btn-ghost {
+  padding: 0.82rem 2rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+  display: inline-block;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Social icons ── */
+.socials {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.social {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+
+.social svg {
+  width: 16px;
+  height: 16px;
+}
+
+.social:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-d);
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 580px) {
+  section {
+    padding: 5rem 0;
+  }
+}
